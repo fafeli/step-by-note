@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 //Тема и меню
 const themeSwitch = document.getElementById("theme-switch");
 const savedTheme = localStorage.getItem("theme");
@@ -29,10 +29,10 @@ let userInstruments = JSON.parse(localStorage.getItem("userInstruments")) || [];
 let userWorkouts = JSON.parse(localStorage.getItem("userWorkouts")) || [];
 
 const instData = {
-  guitar: { name: "Гитара", img: "../images/гитара.svg" },
-  piano: { name: "Пианино", img: "../images/клавиши.svg" },
-  drums: { name: "Барабаны", img: "../images/Барабан.svg" },
-  violin: { name: "Скрипка", img: "../images/Скрипка.svg" },
+  guitar: { name: "Гитара", img: "../images/guitar.svg" },
+  piano: { name: "Пианино", img: "../images/piano.svg" },
+  drums: { name: "Барабаны", img: "../images/drums.svg" },
+  violin: { name: "Скрипка", img: "../images/violin.svg" },
 };
 
 const allPossibleInstruments = ["guitar", "piano", "drums", "violin"];
@@ -51,7 +51,7 @@ function renderInstruments() {
     div.className = "inst-circle";
 
     const img = document.createElement("img");
-    img.src = instData[inst]?.img || "../images/гитара.svg";
+    img.src = instData[inst]?.img || "../images/guitar.svg";
     div.appendChild(img);
 
     const delBtn = document.createElement("button");
