@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Шаг за нотой - упражнения</title>
+    <link rel="icon" href="../images/logo.png" type="image/png" />
+    <link rel="stylesheet" href="../css/practies.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-container">
+        <a href="../index.html">
+          <img src="../images/logo2.svg" alt="логотип" class="logo-img" />
+        </a>
+        <button class="burger-menu" id="burger-btn" aria-label="Открыть меню">
+          <img src="../images/menu.svg" alt="Меню" />
+        </button>
+        <nav class="nav" id="nav-menu">
+          <a href="capabilities.html">Возможности</a>
+          <a href="practies.html">Упражнения</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="header-actions">
+          <div class="theme-toggle">
+            <img
+              src="../images/sun.svg"
+              alt="Светлая тема"
+              class="theme-icon"
+            />
+            <label class="switch">
+              <input type="checkbox" id="theme-switch" />
+              <span class="slider"></span>
+            </label>
+            <img
+              src="../images/moon.svg"
+              alt="Тёмная тема"
+              class="theme-icon"
+            />
+          </div>
+          <a href="diary.html" class="avatar-link">
+            <img src="../images/avatar.jpg" alt="Профиль" class="avatar-img" />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="exercises-page">
+      <section class="hero-section">
+        <h1 class="title">Библиотека упражнений</h1>
+        <p>Найдите идеальное упражнение для вашего уровня и инструмента</p>
+      </section>
+
+      <section class="filters-section">
+        <div class="search-box">
+          <input type="text" id="search" placeholder="Поиск по названию..." />
+        </div>
+
+        <div class="filters">
+          <!-- Кастомный селект: Инструменты -->
+          <div class="custom-select" data-target="instruments">
+            <div class="select-trigger">
+              <span class="select-label">Все инструменты</span>
+              <img
+                src="../images/стрелка.svg"
+                alt="Стрелка"
+                class="select-arrow"
+              />
+            </div>
+            <ul class="select-options">
+              <li data-value="" class="active">Все инструменты</li>
+              <li data-value="guitar">Гитара</li>
+              <li data-value="piano">Пианино</li>
+              <li data-value="drums">Барабаны</li>
+              <li data-value="violin">Скрипка</li>
+            </ul>
+            <select id="instruments" style="display: none">
+              <option value="" selected>Все инструменты</option>
+              <option value="guitar">Гитара</option>
+              <option value="piano">Пианино</option>
+              <option value="drums">Барабаны</option>
+              <option value="violin">Скрипка</option>
+            </select>
+          </div>
+
+          <!-- Кастомный селект: Уровень -->
+          <div class="custom-select" data-target="level">
+            <div class="select-trigger">
+              <span class="select-label">Любой уровень</span>
+              <img
+                src="../images/стрелка.svg"
+                alt="Стрелка"
+                class="select-arrow"
+              />
+            </div>
+            <ul class="select-options">
+              <li data-value="" class="active">Любой уровень</li>
+              <li data-value="beginner">Начальный</li>
+              <li data-value="intermediate">Средний</li>
+              <li data-value="advanced">Продвинутый</li>
+            </ul>
+            <select id="level" style="display: none">
+              <option value="" selected>Любой уровень</option>
+              <option value="beginner">Начальный</option>
+              <option value="intermediate">Средний</option>
+              <option value="advanced">Продвинутый</option>
+            </select>
+          </div>
+
+          <!-- Кастомный селект: Типы -->
+          <div class="custom-select" data-target="types">
+            <div class="select-trigger">
+              <span class="select-label">Все типы</span>
+              <img
+                src="../images/стрелка.svg"
+                alt="Стрелка"
+                class="select-arrow"
+              />
+            </div>
+            <ul class="select-options">
+              <li data-value="" class="active">Все типы</li>
+              <li data-value="scales">Гаммы</li>
+              <li data-value="chords">Аккорды</li>
+              <li data-value="rhythm">Ритм</li>
+              <li data-value="technique">Техника</li>
+            </ul>
+            <select id="types" style="display: none">
+              <option value="" selected>Все типы</option>
+              <option value="scales">Гаммы</option>
+              <option value="chords">Аккорды</option>
+              <option value="rhythm">Ритм</option>
+              <option value="technique">Техника</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <template id="card-template">
+        <div class="card-item">
+          <h3 class="card-title">Бой четверка</h3>
+          <span class="card-badge">Гитара</span>
+          <p class="description">Базовый бой для начинающих.</p>
+          <hr class="card-divider" />
+          <div class="time-temp">
+            <p class="time">10 мин</p>
+            <p class="temp">80 BPM</p>
+          </div>
+          <button type="button" class="card-btn">Добавить</button>
+        </div>
+      </template>
+
+      <div class="cards-grid" id="cards-container"></div>
+      <div class="pagination" id="pagination-container"></div>
+    </main>
+
+    <footer id="contacts">
+      <div>
+        <p>Шаг за нотой</p>
+        <p class="copy">2026 &copy; Все права защищены</p>
+      </div>
+      <nav class="nav footer-nav">
+        <a href="capabilities.html">Возможности</a>
+        <a href="practies.html">Упражнения</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div><a href="mailto:mail@mail.ru" class="mail">mail@mail.ru</a></div>
+    </footer>
+
+    <script src="../js/practies.js"></script>
+  </body>
+</html>

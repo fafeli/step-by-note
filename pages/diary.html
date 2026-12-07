@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Шаг за нотой - Дневник</title>
+    <link rel="icon" href="../images/logo.png" type="image/png" />
+    <link rel="stylesheet" href="../css/diary.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-container">
+        <a href="../index.html">
+          <img src="../images/logo2.svg" alt="логотип" class="logo-img" />
+        </a>
+        <button class="burger-menu" id="burger-btn" aria-label="Открыть меню">
+          <img src="../images/menu.svg" alt="Меню" />
+        </button>
+        <nav class="nav" id="nav-menu">
+          <a href="capabilities.html">Возможности</a>
+          <a href="practies.html">Упражнения</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="header-actions">
+          <div class="theme-toggle">
+            <img
+              src="../images/sun.svg"
+              alt="Светлая тема"
+              class="theme-icon"
+            />
+            <label class="switch">
+              <input type="checkbox" id="theme-switch" />
+              <span class="slider"></span>
+            </label>
+            <img
+              src="../images/moon.svg"
+              alt="Тёмная тема"
+              class="theme-icon"
+            />
+          </div>
+          <a href="diary.html" class="avatar-link">
+            <img src="../images/avatar.jpg" alt="Профиль" class="avatar-img" />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="diary-page">
+      <div class="top-row">
+        <section class="card instruments-card">
+          <h2 class="card-heading">Ваши инструменты:</h2>
+          <div class="instruments-list" id="instruments-list"></div>
+
+          <div class="streak-wrapper">
+            <span class="streak-label">Ваша серия:</span>
+            <div class="streak-value">
+              <img
+                src="../images/ключ.svg"
+                alt="Скрипичный ключ"
+                class="clef-icon"
+                id="clef-icon"
+              />
+              <span id="streak-count">0</span>
+            </div>
+            <span class="streak-text" id="streak-text"
+              >Начните заниматься!</span
+            >
+          </div>
+        </section>
+
+        <section class="card calendar-card">
+          <div class="calendar-header">
+            <button class="cal-nav-btn" id="prev-month">‹</button>
+            <h3 class="calendar-month-year" id="month-year"></h3>
+            <button class="cal-nav-btn" id="next-month">›</button>
+          </div>
+          <div class="calendar-grid">
+            <div class="calendar-day-name">Пн</div>
+            <div class="calendar-day-name">Вт</div>
+            <div class="calendar-day-name">Ср</div>
+            <div class="calendar-day-name">Чт</div>
+            <div class="calendar-day-name">Пт</div>
+            <div class="calendar-day-name">Сб</div>
+            <div class="calendar-day-name">Вс</div>
+            <div id="calendar-days" class="calendar-days"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="bottom-row">
+        <section class="card stats-card">
+          <h2 class="card-heading">Статистика за 7 дней</h2>
+          <div class="chart-container">
+            <div class="chart-y-axis">
+              <span>3ч</span><span>2ч</span><span>1ч</span><span>0</span>
+            </div>
+            <div class="chart-bars" id="chart-bars"></div>
+          </div>
+          <div class="chart-x-axis">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span
+            ><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <button
+            class="btn-outline"
+            style="align-self: center; margin-top: 20px"
+          >
+            Посмотреть всё →
+          </button>
+        </section>
+
+        <section class="card recent-card">
+          <h2 class="card-heading">Последние занятия</h2>
+          <div class="recent-list" id="recent-list"></div>
+          <div class="recent-actions">
+            <button class="btn-primary" id="add-workout-btn">+ Добавить</button>
+            <button class="btn-outline">Посмотреть всё →</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="contacts">
+      <div>
+        <p>Шаг за нотой</p>
+        <p class="copy">2026 &copy; Все права защищены</p>
+      </div>
+      <nav class="nav footer-nav">
+        <a href="capabilities.html">Возможности</a>
+        <a href="practies.html">Упражнения</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div><a href="mailto:mail@mail.ru" class="mail">mail@mail.ru</a></div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div class="modal-overlay" id="workout-modal">
+      <div class="modal-content">
+        <h2 class="modal-title" id="modal-title">Добавить запись</h2>
+        <form id="workout-form">
+          <input type="hidden" id="edit-id" />
+
+          <div class="form-group">
+            <label for="modal-instrument">Инструмент</label>
+            <div class="custom-select" id="modal-instrument-custom">
+              <div class="select-trigger">
+                <span class="select-label">Гитара</span>
+                <img
+                  src="../images/стрелка.svg"
+                  alt="Стрелка"
+                  class="select-arrow"
+                />
+              </div>
+              <ul class="select-options" id="modal-instrument-options"></ul>
+              <select
+                id="modal-instrument"
+                style="display: none"
+                required
+              ></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-date">Дата</label>
+            <input type="date" id="modal-date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="modal-exercise">Упражнение</label>
+            <input
+              type="text"
+              id="modal-exercise"
+              placeholder="Например, Бой четверка"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modal-time">Время (мин)</label>
+              <input
+                type="number"
+                id="modal-time"
+                placeholder="0"
+                min="1"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="modal-bpm">Темп (BPM)</label>
+              <input
+                type="number"
+                id="modal-bpm"
+                placeholder="0"
+                min="1"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-outline" id="modal-cancel">
+              Отменить
+            </button>
+            <button type="submit" class="btn-primary">Сохранить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ ИНСТРУМЕНТА -->
+    <div class="modal-overlay" id="instrument-modal">
+      <div class="modal-content">
+        <h2 class="modal-title">Добавить инструмент</h2>
+        <div class="instruments-choices" id="instrument-choices"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="instrument-cancel">
+            Отменить
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/diary.js"></script>
+  </body>
+</html>
