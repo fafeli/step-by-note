@@ -51,11 +51,11 @@
 
 ### Публикация на GitHub Pages
 
-Проект опубликован на GitHub Pages. Настройки публикации: **Settings → Pages**, ветка `main`, папка `/ (root)`.
+Проект опубликован на GitHub Pages.
 
 ## Ссылка на демо
 
-https://ваш-логин.github.io/название-репозитория/
+https://fafeli.github.io/step-by-note/index.html
 
 ## Контакты
 
